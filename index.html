@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicole | OPTEC DX室</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      max-width: 680px;
+      width: 90%;
+      overflow: hidden;
+    }
+
+    /* ---- 顶部横幅 ---- */
+    .banner {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      height: 160px;
+      position: relative;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #ffffff;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    /* 装饰圆圈 */
+    .banner .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      background: #ffffff;
+    }
+    .banner .c1 { width: 120px; height: 120px; top: -30px; right: 60px; }
+    .banner .c2 { width: 80px;  height: 80px;  top: 40px;  right: 20px; }
+    .banner .c3 { width: 60px;  height: 60px;  bottom: 10px; left: 30px; }
+
+    /* ---- 头像 ---- */
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 24px rgba(15, 52, 96, 0.25);
+      background: linear-gradient(135deg, #e0e7ef 0%, #c9d5e3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar svg {
+      width: 70px;
+      height: 70px;
+      fill: #8fa3be;
+    }
+
+    /* ---- 主体内容 ---- */
+    .content {
+      padding: 20px 48px 48px;
+      text-align: center;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-dept {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .badge-company {
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    /* 分隔线 */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, #0f3460, #4a90d9);
+      border-radius: 2px;
+      margin: 0 auto 28px;
+    }
+
+    /* 自我介绍 */
+    .intro-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .intro-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #475569;
+      text-align: left;
+      background: #f8fafc;
+      border-left: 3px solid #0f3460;
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+    }
+
+    /* 标签技能区 */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .skill-tag {
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: #0f3460;
+      color: #ffffff;
+      border-color: #0f3460;
+      transform: translateY(-2px);
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 36px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- 顶部横幅 -->
+    <div class="banner">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+
+    <!-- 头像 -->
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <!-- 人物轮廓 SVG 占位 -->
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="28" r="16"/>
+          <ellipse cx="40" cy="66" rx="26" ry="18"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="content">
+      <h1 class="name">Nicole</h1>
+      <div class="meta">
+        <span class="badge badge-dept">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+          DX室
+        </span>
+        <span class="badge badge-company">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          OPTEC
+        </span>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="intro-title">About Me</p>
+      <p class="intro-text">
+        你好，我是 Nicole，就职于 OPTEC 公司 DX室。<br><br>
+        我专注于数字化转型（Digital Transformation）领域，致力于将前沿技术与业务流程深度融合，推动组织效能持续提升。工作中，我善于跨部门协作、梳理业务需求，并将复杂问题转化为清晰可落地的解决方案。<br><br>
+        我热爱学习新技术，保持对行业趋势的敏锐洞察。期待与更多伙伴携手合作，共同探索数字化未来的无限可能。
+      </p>
+
+      <div class="skills">
+        <span class="skill-tag">数字化转型</span>
+        <span class="skill-tag">业务流程优化</span>
+        <span class="skill-tag">项目管理</span>
+        <span class="skill-tag">跨部门协作</span>
+        <span class="skill-tag">数据分析</span>
+        <span class="skill-tag">敏捷思维</span>
+      </div>
+
+      <p class="footer">OPTEC · DX室 · Nicole</p>
+    </div>
+
+  </div>
+</body>
+</html>
